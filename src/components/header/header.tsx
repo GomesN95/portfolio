@@ -31,6 +31,8 @@ export function Header({ locale }: { locale: Locale }) {
   }, [locale]);
 
   function switchTheme() {
+    // Enable transitions only after a manual switch, never during hydration.
+    document.documentElement.setAttribute("data-theme-motion", "");
     const night = document.documentElement.toggleAttribute("data-night");
     try {
       localStorage.setItem("horizon", night ? "night" : "day");

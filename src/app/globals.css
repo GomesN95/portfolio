@@ -13,7 +13,8 @@
   --line: color-mix(in srgb, var(--ink) 22%, transparent);
   --display: "Fraunces Variable", Georgia, serif;
   --gutter: clamp(20px, 5vw, 88px);
-  --sky: linear-gradient(var(--peach), var(--gold) 44%, #e0b38b);
+  --sky: linear-gradient(#ffb496, #ffdfb4 44%, #e0b38b);
+  --night-sky: linear-gradient(#101f35, #394369 47%, #be776b 85%);
 }
 :root[data-night] {
   --ink: #fff2d6;
@@ -22,7 +23,6 @@
   --accent: #ffbb98;
   --peach: #13293e;
   --gold: #414265;
-  --sky: linear-gradient(#101f35, #394369 47%, #be776b 85%);
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,4 +67,12 @@ h3 { font-size: 1.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   .route { animation: reveal .32s ease-out; }
   @keyframes reveal { from { opacity: .6; } to { opacity: 1; } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-motion] {
+    --orbit-duration: 1.4s;
+    --twilight: var(--orbit-duration) cubic-bezier(.36, 0, .64, 1);
+    body:has([data-landscape]) { transition: color var(--orbit-duration) steps(2, jump-none); }
+  }
 }

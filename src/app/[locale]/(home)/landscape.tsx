@@ -62,8 +62,8 @@ export function Landscape() {
     };
   }, []);
   return (
-    <div ref={ref} className={styles.scene} aria-hidden="true">
-      <div className={styles.sun} />
+    <div ref={ref} data-landscape className={styles.scene} aria-hidden="true">
+      <div className={styles.orbit} />
       {["far", "middle", "near"].map(layer =>
         <canvas key={layer} width="1200" height="760" className={styles[layer]} />
       )}

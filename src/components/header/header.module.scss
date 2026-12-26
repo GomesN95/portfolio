@@ -15,8 +15,9 @@
 .logo { font: 800 2rem var(--display); justify-self: start; letter-spacing: -.06em; }
 .logo:hover { text-decoration: none; }
 .menu,.extra,.theme span:last-child { display: none; }
-.theme { font-size: 1.5rem; line-height: 1; padding: 6px; }
+.theme { font-size: 1.5rem; line-height: 1; padding: 6px; transition: transform var(--twilight, 0s); }
 :global([data-night]) .theme {
+  transform: rotate(360deg);
   span:first-child { display: none; }
   span:last-child { display: inline; }
 }

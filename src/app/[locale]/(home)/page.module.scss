@@ -15,23 +15,52 @@
   canvas { position: absolute; width: 100%; height: 100%; bottom: 0; left: 0; }
   .grain { mix-blend-mode: multiply; }
 }
-.sun {
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 23px 42px, #fff9 1px, transparent 1.5px) 0 0 / 281px 179px,
+    radial-gradient(circle at 94px 15px, #fff8 .75px, transparent 1px) 0 0 / 153px 137px,
+    radial-gradient(circle at 61px 71px, #fffa 1px, transparent 1.25px) 0 0 / 367px 249px,
+    var(--night-sky);
+  opacity: 0;
+  transition: opacity var(--twilight, 0s);
+}
+.orbit {
   position: absolute;
   top: 53.4%;
   left: 50%;
   width: min(28.4svh, 32vw);
   aspect-ratio: 1;
-  background: #ffefc0;
-  border-radius: 50%;
-  transform: translate(-50%, calc(var(--scroll, 0px) * .5));
+  // Scroll moves the whole orbit. The two discs rotate around their midpoint.
+  translate: -50% calc(var(--scroll, 0px) * .5);
+  transform-origin: 50% 125%;
+  transform: rotate(0deg);
+  transition: transform var(--twilight, 0s);
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #ffefc0;
+    box-shadow: 0 0 54px #ffe59355;
+  }
+  &::after {
+    transform: translateY(150%);
+    background: #fffce2;
+    box-shadow: 0 0 60px #fffce24a;
+  }
 }
+.far, .middle, .near { transition: filter var(--twilight, 0s); }
 .far { transform: translateY(calc(var(--scroll, 0px) * .36)); }
 .middle { transform: translateY(calc(var(--scroll, 0px) * .18)); }
 :global([data-night]) .scene {
-  .far { filter: hue-rotate(210deg) saturate(.58) brightness(.72); }
+  .far { filter: hue-rotate(-150deg) saturate(.58) brightness(.72); }
   .middle { filter: hue-rotate(28deg) saturate(.6) brightness(.67); }
   .near { filter: brightness(.76); }
-  .sun { background: #fffce2; box-shadow: 0 0 60px #fffce24a; }
+  &::before { opacity: 1; }
+  .orbit { transform: rotate(180deg); }
 }
 .heading {
   position: absolute;
@@ -83,7 +112,7 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .scene canvas:not(.grain) { left: 50%; width: max(100%, 112svh); translate: -50% 0; height: 88%; }
-  .sun { top: 56%; width: 24svh; }
+  .orbit { top: 56%; width: 24svh; }
   .heading {
     top: 22%;
     padding: 0 6vw;

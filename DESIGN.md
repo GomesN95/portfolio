@@ -49,6 +49,10 @@ Le [paysage](src/app/%5Blocale%5D/%28home%29/landscape.tsx) dessine sept crêtes
 
 Pendant le défilement, déplacer seulement les plans par transformation CSS. Le soleil compense 50 % du défilement, les crêtes lointaines 36 %, le plan intermédiaire 18 %. Le premier plan suit la page. Respecter `prefers-reduced-motion` pour la parallaxe, le défilement fluide et le fondu de navigation.
 
+### Passage du jour à la nuit
+
+Au clic sur le bouton de thème, le soleil et la lune parcourent un demi-tour en 1,4 seconde derrière les crêtes. Le ciel étoilé apparaît en fondu et les reliefs changent de teinte au même rythme. Le retour au jour inverse le mouvement. Utiliser la durée partagée `--twilight` et conserver la translation de parallaxe indépendante de la rotation. Le chargement initial et le mode de réduction des animations restent instantanés.
+
 ## Vérifications avant livraison
 
 1. Tester en français, anglais et portugais. Centraliser les libellés dans [dictionaries.ts](src/i18n/dictionaries.ts) et les données dans [content.ts](src/i18n/content.ts).
