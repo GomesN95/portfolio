@@ -112,6 +112,20 @@ export function getEducations(locale: Locale): IEducation[] {
 export function getProjects(locale: Locale): IProject[] {
   return [
     {
+      name: "Alfred", client: "Crédit Agricole", period: "2025 – " + present[locale], status: "private",
+      summary: {
+        fr: "Chez Karre, je dirige le développement frontend de cette plateforme interne de chat IA et de gestion des connaissances. Déployée auprès de 18 000 utilisateurs, elle repose sur une architecture React dont je définis les standards de performance et de qualité.",
+        en: "As frontend lead through Karre, I design the React architecture and set performance and quality standards for this internal AI chat and knowledge management platform, rolled out to 18,000 users.",
+        pt: "Como líder de frontend pela Karre, defino a arquitetura React e os padrões de desempenho e qualidade desta plataforma interna de chat com IA e gestão do conhecimento, disponibilizada a 18.000 usuários.",
+      }[locale],
+      highlight: {
+        fr: "Plateforme d’IA interne déployée auprès de 18 000 utilisateurs",
+        en: "Internal AI platform rolled out to 18,000 users",
+        pt: "Plataforma interna de IA disponibilizada a 18.000 usuários",
+      }[locale],
+      stack: alfredStack,
+    },
+    {
       name: "Design My BIC", client: "BIC", period: "2021 – 2024", status: "case-study",
       summary: {
         fr: "J’ai piloté et développé la plateforme de personnalisation de produits BIC pour les particuliers et les professionnels en Amérique du Nord, en France, en Italie et en Espagne.",
@@ -119,15 +133,6 @@ export function getProjects(locale: Locale): IProject[] {
         pt: "Liderei e desenvolvi a plataforma de personalização de produtos BIC para consumidores e empresas na América do Norte, França, Itália e Espanha.",
       }[locale],
       stack: ["Angular", "Node.js", "MySQL", "C# / .NET", "Docker", "Bitbucket", "Electron"],
-    },
-    {
-      name: "Alfred", client: "Crédit Agricole", period: "2025 – " + present[locale], status: "private",
-      summary: {
-        fr: "Chez Karre, je dirige le développement frontend de cette plateforme interne de chat IA et de gestion des connaissances. Déployée auprès de 18 000 utilisateurs, elle repose sur une architecture React dont je définis les standards de performance et de qualité.",
-        en: "As frontend lead through Karre, I design the React architecture and set performance and quality standards for this internal AI chat and knowledge management platform, rolled out to 18,000 users.",
-        pt: "Como líder de frontend pela Karre, defino a arquitetura React e os padrões de desempenho e qualidade desta plataforma interna de chat com IA e gestão do conhecimento, disponibilizada a 18.000 usuários.",
-      }[locale],
-      stack: alfredStack,
     },
     {
       name: "Monster Playable", client: "YSO Corp", period: "2022 – 2024", status: "private",

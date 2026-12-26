@@ -2,4 +2,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   column-gap: 6%;
+  > article:first-child {
+    grid-column: 1 / -1;
+    h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+    p { max-width: 75ch; }
+  }
 }

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 
 import { Arrow } from "@/components/arrow";
 import profile from "@/assets/profile.png";
-import bic from "@/assets/BIC.png";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getProjects, getExperiences } from "@/i18n/content";
@@ -24,7 +23,7 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const { home, horizon, nav } = getDictionary(locale);
-  const projects = getProjects(locale).slice(0, 3);
+  const [featured, ...projects] = getProjects(locale).slice(0, 3);
   const experiences = getExperiences(locale).slice(0, 3);
 
   return (
@@ -50,8 +49,17 @@ export default async function HomePage({ params }: Props) {
           <span className="eyebrow">02 / 04</span>
           <h2>{nav.projects}</h2>
           <div className={styles.selection}>
-            <Image src={bic} alt="Design My BIC" sizes="(max-width: 760px) 90vw, 460px" />
-            <div>
+            <Link className={styles.featured} href={`/${locale}/projects#${featured.name.replaceAll(" ", "-")}`}>
+              <span className="eyebrow">{featured.client}</span>
+              <h3>{featured.name} <Arrow /></h3>
+              <p>{featured.highlight ?? featured.summary}</p>
+              <svg aria-hidden="true" viewBox="0 0 400 112" preserveAspectRatio="none">
+                {Array.from({ length: 18 }, (_, i) => (
+                  <path key={i} d={`M0 ${32 + i * 5} C135 ${-60 + i * 12} 215 ${170 - i * 9} 400 ${16 + i * 6}`} />
+                ))}
+              </svg>
+            </Link>
+            <div className={styles.otherProjects}>
               {projects.map(project => (
                 <Link key={project.name} href={`/${locale}/projects#${project.name.replaceAll(" ", "-")}`}>
                   <h3>{project.name} <Arrow /></h3>
