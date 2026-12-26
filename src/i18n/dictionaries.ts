@@ -10,7 +10,7 @@ const dictionaries = {
       all: "All projects",
       night: "Night mode",
       day: "Day mode",
-      bio: "As frontend lead at Crédit Agricole through Karre, I design the React architecture of Alfred, an internal AI platform rolled out to 18,000 users. At YSO Corp, I led international projects for BIC and built Voodoo’s blog.",
+      bio: "As a consultant at Karre, I lead frontend development and define the React architecture for Alfred, Crédit Agricole’s internal AI platform rolled out to 18,000 users. Previously, I led international projects for BIC and Voodoo at YSO Corp.",
     },
     nav: {
       home: "Home",
@@ -156,7 +156,7 @@ const dictionaries = {
       all: "Tous les projets",
       night: "Mode nuit",
       day: "Mode jour",
-      bio: "Consultant chez Karre et Lead Front au Crédit Agricole, je conçois l’architecture React d’Alfred, une plateforme d’IA interne déployée auprès de 18 000 utilisateurs. Chez YSO Corp, j’ai piloté la personnalisation des produits BIC à l’international et développé le blog de Voodoo.",
+      bio: "Consultant chez Karre, je pilote le développement frontend d’Alfred, la plateforme d’IA interne du Crédit Agricole déployée auprès de 18 000 utilisateurs. J’en conçois l’architecture React. Auparavant, chez YSO Corp, j’ai dirigé des projets internationaux pour BIC et Voodoo.",
     },
     nav: {
       home: "Accueil",
@@ -302,7 +302,7 @@ const dictionaries = {
       all: "Todos os projetos",
       night: "Modo noturno",
       day: "Modo diurno",
-      bio: "Como consultor da Karre e líder de frontend no Crédit Agricole, defino a arquitetura React do Alfred, plataforma interna de IA disponibilizada a 18.000 usuários. Na YSO Corp, liderei projetos internacionais para a BIC e desenvolvi o blog da Voodoo.",
+      bio: "Como consultor da Karre, lidero o desenvolvimento frontend do Alfred, a plataforma interna de IA do Crédit Agricole disponibilizada a 18.000 usuários. Sou responsável pela arquitetura React da plataforma. Antes, na YSO Corp, liderei projetos internacionais para a BIC e a Voodoo.",
     },
     nav: {
       home: "Início",

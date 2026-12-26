@@ -88,7 +88,9 @@ export default async function HomePage({ params }: Props) {
       </section>
       <section className={styles.about} id="about">
         <div className={styles.content}>
-          <Image src={profile} alt={home.profileAlt} sizes="(max-width: 760px) 200px, 310px" />
+          <figure className={styles.portrait}>
+            <Image src={profile} alt={home.profileAlt} sizes="(max-width: 760px) 250px, (max-width: 1060px) 34vw, 356px" />
+          </figure>
           <div>
             <span className="eyebrow">04 / 04</span>
             <h2>{horizon.about}</h2>
