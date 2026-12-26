@@ -100,8 +100,8 @@ const dictionaries = {
           items: [
             {
               text: "n8n Level 1 & 2 · Workflow automation certification path (completed)",
-              linkLabel: "View my n8n badges",
-              href: "https://community.n8n.io/u/nicolas_gomes/badges",
+              linkLabel: "View my n8n profile",
+              href: "https://community.n8n.io/u/nicolas_gomes",
             },
             {
               text: "Continuous learning through specialized product and AI courses",
@@ -246,8 +246,8 @@ const dictionaries = {
           items: [
             {
               text: "n8n Niveaux 1 & 2 · Parcours de certification en automatisation de workflows (terminé)",
-              linkLabel: "Voir mes badges n8n",
-              href: "https://community.n8n.io/u/nicolas_gomes/badges",
+              linkLabel: "Voir mon profil n8n",
+              href: "https://community.n8n.io/u/nicolas_gomes",
             },
             {
               text: "Veille continue via des formations spécialisées produit et IA",
@@ -392,8 +392,8 @@ const dictionaries = {
           items: [
             {
               text: "n8n Níveis 1 & 2 · Trilha de certificação em automação de workflows (concluída)",
-              linkLabel: "Ver meus badges n8n",
-              href: "https://community.n8n.io/u/nicolas_gomes/badges",
+              linkLabel: "Ver meu perfil n8n",
+              href: "https://community.n8n.io/u/nicolas_gomes",
             },
             {
               text: "Aprendizado contínuo com cursos especializados em produto e IA",
