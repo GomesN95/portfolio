@@ -30,7 +30,8 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   const dictionary = getDictionary(locale);
 
   return (
-    <div className={styles.projectsPage}>
+    <main className="page">
+      <h1>{dictionary.nav.projects}</h1>
       <section className={styles.projects}>
         {projects.map((project, index) => (
           <ProjectCard
@@ -41,6 +42,6 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           />
         ))}
       </section>
-    </div>
+    </main>
   );
 }

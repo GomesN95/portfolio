@@ -1,72 +1,11 @@
 .experienceCard {
-  width: 100%;
-  max-width: 1024px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
-    border-color: rgba(255, 255, 255, 0.26);
-  }
-
-  .title {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    text-align: left;
-    margin-bottom: 14px;
-
-    .role {
-      margin-bottom: 4px;
-      opacity: 0.95;
-    }
-
-    .date {
-      display: inline-flex;
-      width: fit-content;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      letter-spacing: 0.02em;
-    }
-  }
-
-  .description {
-    margin-bottom: 16px;
-    line-height: 1.65;
-    opacity: 0.95;
-  }
-  
-  .showButton {
-    margin-top: 12px;
-    padding: 6px 10px;
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
-    transition: background 0.3s ease, border-color 0.3s ease;
-  
-    &:hover {
-      background-color: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.4);
-    }
-  }
+  border-top: 1px solid var(--line);
+  padding: 38px 0;
+  scroll-margin-top: 20px;
 }
-
-@media (max-width: 768px) {
-  .experienceCard {
-    padding: 16px;
-    border-radius: 14px;
-  }
-}
+.title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; }
+.role { font: 650 1.1rem "Manrope Variable", sans-serif; letter-spacing: 0; }
+.date { margin-left: auto; font-size: 1.25rem; color: var(--accent); }
+.description { max-width: 80ch; margin: 20px 0; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.showButton { font-weight: 700; text-decoration: underline; padding-inline: 8px; }

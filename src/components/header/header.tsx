@@ -1,93 +1,72 @@
 "use client";
 
 import Link from "next/link";
-import { ChangeEvent, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-
+import { useEffect, useRef, useState } from "react";
 import { Locale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-
+import { Arrow } from "@/components/arrow";
 import styles from "./header.module.scss";
 
-export function Header(props: { locale: Locale }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
+export function Header({ locale }: { locale: Locale }) {
+  const { nav, horizon } = getDictionary(locale);
+  const path = usePathname();
   const router = useRouter();
-  const dictionary = getDictionary(props.locale);
+  const root = "/" + locale;
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
 
-  const navigationItems = [
-    { href: `/${props.locale}`, label: dictionary.nav.home },
-    { href: `/${props.locale}/education`, label: dictionary.nav.education },
-    { href: `/${props.locale}/experiences`, label: dictionary.nav.experiences },
-    { href: `/${props.locale}/projects`, label: dictionary.nav.projects },
-    { href: `/${props.locale}/skills`, label: dictionary.nav.skills },
-    { href: `/${props.locale}/contact`, label: dictionary.nav.contact },
-  ];
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("horizon");
+    } catch { /* Storage can be disabled. */ }
+    if (saved === null) {
+      const hour = new Date().getHours();
+      document.documentElement.toggleAttribute("data-night", hour >= 21 || hour < 6);
+    } else {
+      document.documentElement.toggleAttribute("data-night", saved === "night");
+    }
+  }, [locale]);
 
-  const localeMeta: Record<Locale, { label: string; flag: string }> = {
-    en: { label: dictionary.nav.english, flag: "🇺🇸" },
-    fr: { label: dictionary.nav.french, flag: "🇫🇷" },
-    pt: { label: dictionary.nav.portuguese, flag: "🇵🇹" },
-  };
-
-  const closeMenu = () => {
-    setIsOpen(false);
-  };
-
-  const localizedPath = pathname?.replace(new RegExp(`^/(${locales.join("|")})`), "") || "";
-  const getLocaleHref = (locale: Locale) => `/${locale}${localizedPath || ""}`;
-
-  const handleLocaleChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const selectedLocale = event.target.value as Locale;
-    closeMenu();
-    router.push(getLocaleHref(selectedLocale));
-  };
+  function switchTheme() {
+    const night = document.documentElement.toggleAttribute("data-night");
+    try {
+      localStorage.setItem("horizon", night ? "night" : "day");
+    } catch { /* Keep the theme for this page only. */ }
+  }
 
   return (
-    <header className={styles.header}>
-      <button
-        className={styles.burger}
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-        aria-controls="primary-navigation"
-        aria-label={isOpen ? dictionary.nav.closeMenu : dictionary.nav.openMenu}
-      >
-        {isOpen ? <FontAwesomeIcon icon={faXmark} /> : <FontAwesomeIcon icon={faBars} />}
-      </button>
-      <nav id="primary-navigation" className={`${styles.nav} ${isOpen ? styles.open : ""}`} aria-label="Primary">
-        <ul className={styles.menu}>
-          {navigationItems.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} onClick={closeMenu} aria-current={pathname === item.href ? "page" : undefined}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-          <li className={styles.localeSwitcher}>
-            <label htmlFor="locale-selector" className={styles.visuallyHidden}>
-              {dictionary.nav.languageSwitcher}
-            </label>
-            <select id="locale-selector" value={props.locale} onChange={handleLocaleChange} aria-label={dictionary.nav.languageSwitcher}>
-              {locales.map((locale) => (
-                <option key={locale} value={locale}>
-                  {localeMeta[locale].flag} {localeMeta[locale].label}
-                </option>
-              ))}
-            </select>
-          </li>
-          <li className={styles.socials}>
-            <Link href="https://www.linkedin.com/in/gomes-nicolas/" target="_blank" rel="noreferrer" aria-label={dictionary.nav.linkedInAria}>
-              <FontAwesomeIcon icon={faLinkedin} />
-            </Link>
-            <Link href="https://github.com/GomesN95" target="_blank" rel="noreferrer" aria-label={dictionary.nav.githubAria}>
-              <FontAwesomeIcon icon={faGithub} />
-            </Link>
-          </li>
-        </ul>
+    <header className={styles.header} onKeyDown={event => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menu.current?.focus();
+      }
+    }}>
+      <Link href={root} aria-label={nav.home} className={styles.logo} onClick={() => setOpen(false)}>ng.</Link>
+      <button ref={menu} className={styles.menu} aria-label={open ? nav.closeMenu : nav.openMenu}
+        aria-controls="navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "×" : "☰"}</button>
+      <nav id="navigation" className={open ? styles.open : ""} onClick={() => setOpen(false)}>
+        <Link href={root + "/projects"}>{nav.projects}</Link>
+        <Link href={root + "/experiences"}>{horizon.career}</Link>
+        <Link href={root + "#about"}>{horizon.about}</Link>
+        <Link className={styles.extra} href={root + "/education"}>{nav.education}</Link>
+        <Link className={styles.extra} href={root + "/skills"}>{nav.skills}</Link>
       </nav>
+      <div className={styles.actions}>
+        <button onClick={switchTheme} className={styles.theme}>
+          <span aria-label={horizon.night} role="img">☾</span>
+          <span aria-label={horizon.day} role="img">☀</span>
+        </button>
+        <select value={locale} aria-label={nav.languageSwitcher} onChange={event => {
+          setOpen(false);
+          router.push("/" + event.target.value + path.slice(root.length) + window.location.hash);
+        }}>
+          {locales.map(lang => <option key={lang} value={lang}>{lang.toUpperCase()}</option>)}
+        </select>
+        <Link className="pill" href={root + "/contact"} onClick={() => setOpen(false)}>{nav.contact} <Arrow /></Link>
+      </div>
     </header>
   );
 }

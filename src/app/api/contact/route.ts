@@ -37,7 +37,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: emailFrom,
       to: emailTo,
       subject: `New Contact Form Submission: ${data.subject}`,
@@ -48,6 +48,10 @@ export async function POST(req: Request) {
         ${data.message}
       `,
     });
+
+    if (error) {
+      return NextResponse.json({ success: false, message: dictionary.contact.api.failed }, { status: 502 });
+    }
 
     return NextResponse.json({ success: true, message: dictionary.contact.api.success });
   } catch (error) {

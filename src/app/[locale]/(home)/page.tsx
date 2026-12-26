@@ -1,48 +1,97 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import PROFILE from "@/assets/profile.png";
-import FORMES from "@/assets/formes.svg";
-import { isLocale, Locale } from "@/i18n/config";
+import { Arrow } from "@/components/arrow";
+import profile from "@/assets/profile.png";
+import bic from "@/assets/BIC.png";
+import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-
+import { getProjects, getExperiences } from "@/i18n/content";
+import { Landscape } from "./landscape";
 import styles from "./page.module.scss";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  if (!isLocale(locale)) {
-    return {};
-  }
-
-  const dictionary = getDictionary(locale as Locale);
-
-  return {
-    title: dictionary.metadata.title.default,
-    description: dictionary.home.metadataDescription,
-  };
+  if (!isLocale(locale)) return {};
+  const dictionary = getDictionary(locale);
+  return { title: { absolute: dictionary.metadata.title.default }, description: dictionary.home.metadataDescription };
 }
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function HomePage({ params }: Props) {
   const { locale } = await params;
-
-  if (!isLocale(locale)) {
-    notFound();
-  }
-
-  const dictionary = getDictionary(locale);
+  if (!isLocale(locale)) notFound();
+  const { home, horizon, nav } = getDictionary(locale);
+  const projects = getProjects(locale).slice(0, 3);
+  const experiences = getExperiences(locale).slice(0, 3);
 
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <div className={styles.profile}>
-          <Image className={styles.profileImage} src={PROFILE} alt={dictionary.home.profileAlt} />
+    <main>
+      <section className={styles.hero}>
+        <Landscape />
+        <div className={styles.heading}>
+          <p className="eyebrow">{home.jobTitle}</p>
+          <h1>Nicolas Gomes</h1>
+          <p>{horizon.intro}</p>
         </div>
-        <div className={styles.texts}>
-          <h1 className={styles.name}><span className={styles.lastName}>GOMES </span>NICOLAS</h1>
-          <h2 className={styles.poste}>{dictionary.home.jobTitle}</h2>
+        <div className={styles.bottom}>
+          <div>
+            <a href="https://www.linkedin.com/in/gomes-nicolas/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+            <a href="https://github.com/GomesN95" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+          </div>
+          <a href="#projects">↓　{horizon.explore}</a>
+          <span className="eyebrow">01 / 04</span>
         </div>
-        <Image className={styles.formes} src={FORMES} alt={dictionary.home.shapesAlt} />
-      </main>
-    </div>
+      </section>
+      <section className={styles.projects} id="projects">
+        <div className={styles.content}>
+          <span className="eyebrow">02 / 04</span>
+          <h2>{nav.projects}</h2>
+          <div className={styles.selection}>
+            <Image src={bic} alt="Design My BIC" sizes="(max-width: 760px) 90vw, 460px" />
+            <div>
+              {projects.map(project => (
+                <Link key={project.name} href={`/${locale}/projects#${project.name.replaceAll(" ", "-")}`}>
+                  <h3>{project.name} <Arrow /></h3>
+                  <p>{project.stack.slice(0, 3).join(" · ")}</p>
+                </Link>
+              ))}
+              <Link className="pill" href={`/${locale}/projects`}>{horizon.all} →</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className={styles.content}>
+        <span className="eyebrow">03 / 04</span>
+        <h2>{horizon.career}</h2>
+        {experiences.map(item => (
+          <Link className={styles.row} key={item.companyName} href={`/${locale}/experiences#job-${item.dates[0]}`}>
+            <span>{item.dates.filter(Boolean).join(" – ")}</span>
+            <h3>{item.companyName}</h3>
+            <span>{item.role}</span><Arrow />
+          </Link>
+        ))}
+        <div className={styles.links}>
+          <Link className="pill" href={`/${locale}/experiences`}>{nav.experiences} →</Link>
+          <Link href={`/${locale}/education`}>{nav.education} <Arrow /></Link>
+        </div>
+      </section>
+      <section className={styles.about} id="about">
+        <div className={styles.content}>
+          <Image src={profile} alt={home.profileAlt} sizes="(max-width: 760px) 200px, 310px" />
+          <div>
+            <span className="eyebrow">04 / 04</span>
+            <h2>{horizon.about}</h2>
+            <p>{horizon.bio}</p>
+            <div className={styles.links}>
+              <Link className="pill" href={`/${locale}/contact`}>{nav.contact} <Arrow /></Link>
+              <Link href={`/${locale}/skills`}>{nav.skills} →</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

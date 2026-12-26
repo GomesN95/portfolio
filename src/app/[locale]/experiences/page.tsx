@@ -5,7 +5,6 @@ import { isLocale } from "@/i18n/config";
 import { getExperiences } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
 
-import styles from "./page.module.scss";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -30,9 +29,9 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ lo
   const experiences = getExperiences(locale);
 
   return (
-    <div className={styles.experiencesPage}>
-      <h1 className={styles.title}>{dictionary.experiences.title}</h1>
-      <div className={styles.experiences}>
+    <main className="page">
+      <h1>{dictionary.experiences.title}</h1>
+      <div>
         {experiences.map((experience, index) => (
           <ExperienceCard
             key={index}
@@ -42,6 +41,6 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ lo
           />
         ))}
       </div>
-    </div>
+    </main>
   );
 }

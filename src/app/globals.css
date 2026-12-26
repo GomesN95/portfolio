@@ -1,56 +1,70 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/manrope";
+
 :root {
-  --background: linear-gradient(58deg, rgba(12,22,39,1) 25%, rgba(45,33,38,1) 65%, rgba(70,41,38,1) 85%, rgba(104,52,37,1) 100%, rgba(136,63,37,1) 110%, rgba(172,75,36,1) 100%, rgba(234,96,35,1) 100%);
-  --foreground: #ededed;
-  --foreground-grey: #9ca9b8;
-  --primary: #EA6023;
-  --secondary: #0c1627;
-  --surface: rgba(255, 255, 255, 0.08);
+  --ink: #123d3d;
+  --paper: #fff8eb;
+  --muted: #456360;
+  --accent: #993e28;
+  --peach: #ffb496;
+  --gold: #ffdfb4;
+  --forest: #092c31;
+  --cream: #fffce2;
+  --line: color-mix(in srgb, var(--ink) 22%, transparent);
+  --display: "Fraunces Variable", Georgia, serif;
+  --gutter: clamp(20px, 5vw, 88px);
+  --sky: linear-gradient(var(--peach), var(--gold) 44%, #e0b38b);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: linear-gradient(58deg, rgba(12,22,39,1) 25%, rgba(45,33,38,1) 65%, rgba(70,41,38,1) 85%, rgba(104,52,37,1) 100%, rgba(136,63,37,1) 110%, rgba(172,75,36,1) 100%, rgba(234,96,35,1) 100%);
-    --foreground: #ededed;
-    --foreground-grey: #888888;
-    --primary: #EA6023;
-    --secondary: #0c1627;
-  }
+:root[data-night] {
+  --ink: #fff2d6;
+  --paper: #102f36;
+  --muted: #c2d5ce;
+  --accent: #ffbb98;
+  --peach: #13293e;
+  --gold: #414265;
+  --sky: linear-gradient(#101f35, #394369 47%, #be776b 85%);
+  color-scheme: dark;
 }
-
-html,
+* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  background: linear-gradient(var(--gold), var(--paper) 440px) no-repeat, var(--paper);
+  color: var(--ink);
+  font: 500 1rem/1.6 "Manrope Variable", sans-serif;
+  min-height: 100svh;
 }
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  background-attachment: fixed;
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+a { color: inherit; text-decoration: none; font-weight: 650; }
+a:hover { text-decoration: underline; text-underline-offset: .32em; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select { background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+h1,h2,h3 { font: 510 clamp(2.4rem, 5vw, 4.75rem)/1.08 var(--display); letter-spacing: -.05em; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+h3 { font-size: 1.5rem; }
+.page { width: min(1100px, 100% - 2 * var(--gutter)); margin: 5svh auto 12svh; }
+.page h1 { margin-bottom: 48px; }
+.eyebrow { font: 500 .875rem/1.5 monospace; text-transform: uppercase; letter-spacing: .2em; }
+.pill { display: inline-flex; align-items: center; gap: 1rem; padding: .68rem 1.45rem; border: 1px solid; border-radius: 2rem; font-weight: 650; }
+.pill:hover { color: var(--paper); background: var(--ink); text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .pill { transition: background .25s, color .25s; }
+  @view-transition { navigation: auto; }
 }
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.siteFooter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  padding: 46px var(--gutter);
+  background: var(--forest);
+  color: var(--cream);
+  font-size: .9rem;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+.siteFooter a:first-child { margin-right: auto; font: 520 1.5rem var(--display); }
+@media (max-width: 760px) {
+  .siteFooter a:first-child { width: 100%; }
 }
-
-button,
-input,
-textarea {
-  font: inherit;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .route { animation: reveal .32s ease-out; }
+  @keyframes reveal { from { opacity: .6; } to { opacity: 1; } }
 }

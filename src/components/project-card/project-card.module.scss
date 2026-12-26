@@ -1,61 +1,12 @@
 .projectCard {
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at top right, rgba(234, 96, 35, 0.25), transparent 35%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(8, 14, 28, 0.8));
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 20px 40px rgba(4, 7, 16, 0.32);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  min-height: 340px;
-  padding: 24px;
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 28px 50px rgba(4, 7, 16, 0.42);
-  }
-
-  .informations {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    height: 100%;
-
-    h2 {
-      font-size: 1.5rem;
-      line-height: 1.2;
-    }
-  }
-
-  .topline {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-
-    .client,
-    .status {
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-  }
-
-  .summary {
-    color: rgba(255, 255, 255, 0.82);
-    line-height: 1.6;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0 -5px;
-  }
-
-  .link {
-    margin-top: auto;
-    width: fit-content;
-    color: var(--primary);
-    font-weight: 700;
-  }
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+  &:target h2 { color: var(--accent); }
 }
+.topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: .85rem; }
+.client { text-transform: uppercase; letter-spacing: .14em; }
+.status { color: var(--accent); }
+.summary { margin: 18px 0; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.link { display: inline-block; margin-top: 18px; text-decoration: underline; }

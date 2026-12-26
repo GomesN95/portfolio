@@ -1,43 +1,12 @@
 .contactForm {
-  max-width: 600px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  margin: 0 auto;
-  padding: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 24px;
-  background: rgba(8, 14, 28, 0.45);
-  backdrop-filter: blur(14px);
-
-  .name {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-  }
+  align-items: flex-start;
+  max-width: 750px;
+  gap: 18px;
 }
-
-.response {
-  text-align: center;
-  font-size: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-}
-
-
-@media (max-width: 1024px) {
-  .contactForm {
-    padding: 24px 16px;
-
-    .name {
-      flex-direction: column;
-    }
-  }
+.name { display: flex; gap: 18px; width: 100%; }
+.response { display: grid; justify-items: start; font-size: 1.2rem; gap: 24px; }
+@media (max-width: 600px) {
+  .name { flex-direction: column; }
 }

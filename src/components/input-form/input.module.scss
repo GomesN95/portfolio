@@ -1,57 +1,15 @@
 .inputForm {
-  display: flex;
-  flex-direction: column;
   width: 100%;
-  max-width: 600px;
-
-  label {
-    font-size: 16px;
-  }
-
-  .error {
-    color: #ffd2d2;
-    font-size: 14px;
-  }
-
-  input,
-  textarea {
-    padding: 12px 15px;
-    margin: 8px 0;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    background-color: rgba(255, 255, 255, 0.15);
-    color: #eee;
-    transition: all 0.3s ease;
-    resize: none;
-  
-    &::placeholder {
-      color: #777;
-      font-style: italic;
-    }
-
-    &:hover {
-      border: 1px solid var(--primary);
-      background-color: rgba(255, 255, 255, 0.18);
-    }
-  
-    &:focus {
-      outline: none;
-      border: 1px solid var(--primary);
-      background-color: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 0 8px var(--primary);
-      transform: scale(1.02);
-    }
-
-    &[aria-invalid="true"] {
-      border-color: #ff9f9f;
-      box-shadow: 0 0 0 1px rgba(255, 159, 159, 0.7);
-    }
+  min-width: 0;
+  label { font-size: .9rem; font-weight: 700; }
+  input, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--paper);
+    border-radius: 12px;
+    border: 1px solid var(--muted);
+    margin-top: 6px;
+    resize: vertical;
   }
 }
-
-@media (max-width: 1024px) {
-  .inputForm {
-    max-width: 400px;
-  }
-}
+.error { color: var(--accent); margin-top: 6px; }

@@ -11,10 +11,10 @@ export function ProjectCard(props: {
   const statusLabel = props.statusLabels[props.project.status];
 
   return (
-    <article className={styles.projectCard}>
-      <div className={styles.informations}>
+    <article id={props.project.name.replaceAll(" ", "-")} className={styles.projectCard}>
+      <div>
         <div className={styles.topline}>
-          <p className={styles.client}>{props.project.client}</p>
+          <p className={styles.client}>{props.project.client}{props.project.period && ` · ${props.project.period}`}</p>
           <p className={styles.status}>{statusLabel}</p>
         </div>
         <h2>{props.project.name}</h2>

@@ -95,13 +95,11 @@ export default function ContactForm(props: { locale: Locale }) {
           <NgButton content={dictionary.contact.submit} type="submit" loading={loading} disabled={loading} ariaLabel={dictionary.contact.submitAria} />
         </form>
       ) : (
-        <section className={styles.response} aria-live="polite">
+        <section className={styles.response}>
           <p>
             {responseMessage} <FontAwesomeIcon icon={faTruckFast} />
           </p>
-          <Link href={`/${props.locale}`}>
-            <NgButton content={dictionary.contact.backHome} type="button" ariaLabel={dictionary.contact.backHomeAria} />
-          </Link>
+          <Link className="pill" href={`/${props.locale}`}>{dictionary.contact.backHome}</Link>
         </section>
       )}
     </section>

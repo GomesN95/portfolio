@@ -11,7 +11,7 @@ export function ExperienceCard(props: { experience: IExperience; showMoreLabel: 
   const skillsToShow = showAll ? props.experience.skills : props.experience.skills.slice(0, 8);
 
   return (
-    <div className={styles.experienceCard}>
+    <div id={"job-" + props.experience.dates[0]} className={styles.experienceCard}>
       <div className={styles.title}>
         <h2 className="company">{props.experience.companyName}</h2>
         <h2 className={styles.role}>{props.experience.role}</h2>
@@ -27,7 +27,7 @@ export function ExperienceCard(props: { experience: IExperience; showMoreLabel: 
           <Tag key={index} value={skill} />
         ))}
         {props.experience.skills.length > 8 && (
-          <button className={styles.showButton} onClick={() => setShowAll(!showAll)}>
+          <button aria-expanded={showAll} className={styles.showButton} onClick={() => setShowAll(!showAll)}>
             {showAll ? props.showLessLabel : props.showMoreLabel}
           </button>
         )}

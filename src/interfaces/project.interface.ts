@@ -4,5 +4,6 @@ export interface IProject {
   summary: string;
   stack: string[];
   href?: string;
+  period?: string;
   status: "live" | "case-study" | "private";
 }

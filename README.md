@@ -2,6 +2,8 @@
 
 Welcome to Portfolio! Built with Next.
 
+See the [Horizon design guidelines](DESIGN.md) before changing the interface.
+
 Live at [portfolio.gomesnicolas.com](https://portfolio.gomesnicolas.com/)
 
 ## 🛠️ Tech Stack

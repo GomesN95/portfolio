@@ -1,42 +1,11 @@
 .NgButton {
-  padding: 10px 16px;
-  font-size: 16px;
-  border-radius: 8px;
-  border: 1px solid var(--primary);
-  background-color: var(--primary);
-  color: var(--secondary);
-  transition: all 0.3s ease;
-  font-weight: bold;
-  font-size: large;
-  cursor: pointer;
-
-  &:hover {
-    background-color: var(--secondary);
-    color: var(--primary);
-    box-shadow: 0 0 12px var(--primary);
-  }
-
-  &:active {
-    transform: scale(0.88);
-    box-shadow: 0 0 30px var(--primary);
-  }
-
-  &:disabled {
-    opacity: 0.65;
-    cursor: progress;
-    box-shadow: none;
-  }
-
-  .btnContent {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-  }
-
-  * {
-    cursor: inherit;
-  }
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 30px;
+  border-radius: 2rem;
+  font-weight: 700;
+  &:hover { background: var(--accent); }
+  &:disabled { opacity: .6; cursor: wait; }
+  &:focus-visible { outline-color: var(--ink); }
 }
-
-@media (max-width: 1024px) {}
+.btnContent { display: flex; align-items: center; gap: 14px; }

@@ -4,7 +4,6 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import ContactForm from "./components/contact-form/contact-form";
-import styles from "./contact.module.scss";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -26,8 +25,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   }
 
   return (
-    <div className={styles.contactPage}>
+    <main className="page">
+      <h1>{getDictionary(locale).nav.contact}</h1>
       <ContactForm locale={locale} />
-    </div>
+    </main>
   );
 }

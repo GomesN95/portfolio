@@ -2,6 +2,16 @@ import { Locale } from "./config";
 
 const dictionaries = {
   en: {
+    horizon: {
+      career: "Experience",
+      about: "About",
+      intro: "TypeScript · React · Node.js · DevOps · Generative AI",
+      explore: "Explore projects",
+      all: "All projects",
+      night: "Night mode",
+      day: "Day mode",
+      bio: "As frontend lead at Crédit Agricole through Karre, I design the React architecture of Alfred, an internal AI platform rolled out to 18,000 users. At YSO Corp, I led international projects for BIC and built Voodoo’s blog.",
+    },
     nav: {
       home: "Home",
       education: "Education",
@@ -19,10 +29,10 @@ const dictionaries = {
       portuguese: "Português",
     },
     home: {
-      jobTitle: "Full-Stack Developer",
+      jobTitle: "Senior Fullstack Engineer",
       profileAlt: "Profile picture of Nicolas Gomes",
       shapesAlt: "Decorative shapes",
-      metadataDescription: "Explore Nicolas Gomes's profile, projects, and experience as a full-stack developer.",
+      metadataDescription: "Senior full-stack engineer specializing in TypeScript, React, Node.js, DevOps and generative AI. Explore my work for Crédit Agricole, BIC and Voodoo.",
     },
     experiences: {
       title: "Experiences",
@@ -49,31 +59,34 @@ const dictionaries = {
     skills: {
       kicker: "Toolkit",
       title: "Technical & Soft Skills",
-      intro: "I build end-to-end web and mobile products, from ideation to production, with a strong focus on quality, speed, and collaboration.",
+      intro: "I build web and mobile applications, from the first React components to cloud deployment. I also design conversational AI tools.",
       metadataTitle: "Skills & Tech Stack",
       metadataDescription: "Overview of Nicolas Gomes' technical skills, tools, services, and soft skills.",
       sections: {
         hard: {
-          title: "Hard skills",
+          title: "Web, mobile and data",
           items: [
-            "JavaScript / TypeScript · React.js · Angular · Vue.js",
-            "React Native + Expo · Electron",
-            "Node.js · Koa.js",
-            "C# / .NET (LINQ, ASP, WPF, Xamarin)",
-            "PostgreSQL · MySQL · SQLite · SQL Server",
-            "Prisma · Sequelize · Entity Framework",
+            "TypeScript · JavaScript · React · Angular · Vue.js · Nuxt.js · Electron",
+            "Node.js · Koa.js · API · Python · C# · .NET",
+            "PostgreSQL · MySQL · MongoDB · SQL Server · Prisma · Sequelize",
+            "React Native · Expo · iOS · Android · Xamarin",
           ],
         },
         services: {
-          title: "Apps & services",
+          title: "Cloud, quality and AI",
           items: [
-            "Docker · Heroku · Lens · Postman · Kubernetes · AWS",
-            "Figma · Jira / Trello · VS Code · Terraform · DBeaver · GitKraken",
-            "Slack / Teams · Notion · Powens · HubSpot · Contentful · Playwright",
+            "AWS · Docker · Kubernetes · Terraform · Heroku",
+            "Git · GitLab · Bitbucket",
+            "Playwright · Sonar · Postman · Jira · Figma · Contentful",
+            "Conversational platforms · Claude · Codex · OpenCode",
           ],
         },
+        languages: {
+          title: "Languages",
+          text: "French · English · Portuguese",
+        },
         soft: {
-          title: "Soft skills",
+          title: "Project leadership",
           items: [
             "Project planning and management",
             "International relations and cross-team collaboration",
@@ -128,13 +141,23 @@ const dictionaries = {
     },
     metadata: {
       title: {
-        default: "Nicolas Gomes | Full Stack Developer",
+        default: "Nicolas Gomes | Senior Fullstack Engineer",
         template: "%s | Nicolas Gomes",
       },
-      description: "Portfolio of Nicolas Gomes, full-stack developer, featuring experience, projects, and contact details.",
+      description: "Senior full-stack engineer specializing in TypeScript, React, Node.js, DevOps and generative AI. Explore my work for Crédit Agricole, BIC and Voodoo.",
     },
   },
   fr: {
+    horizon: {
+      career: "Parcours",
+      about: "À propos",
+      intro: "TypeScript · React · Node.js · DevOps · IA générative",
+      explore: "Explorer les projets",
+      all: "Tous les projets",
+      night: "Mode nuit",
+      day: "Mode jour",
+      bio: "Consultant chez Karre et Lead Front au Crédit Agricole, je conçois l’architecture React d’Alfred, une plateforme d’IA interne déployée auprès de 18 000 utilisateurs. Chez YSO Corp, j’ai piloté la personnalisation des produits BIC à l’international et développé le blog de Voodoo.",
+    },
     nav: {
       home: "Accueil",
       education: "Formation",
@@ -152,10 +175,10 @@ const dictionaries = {
       portuguese: "Português",
     },
     home: {
-      jobTitle: "Développeur Full-Stack",
+      jobTitle: "Ingénieur full-stack senior",
       profileAlt: "Photo de profil de Nicolas Gomes",
       shapesAlt: "Formes décoratives",
-      metadataDescription: "Découvrez le profil, les projets et l'expérience de Nicolas Gomes, développeur full-stack.",
+      metadataDescription: "Ingénieur full-stack senior spécialisé en TypeScript, React, Node.js, DevOps et IA générative. Découvrez mes projets pour le Crédit Agricole, BIC et Voodoo.",
     },
     experiences: {
       title: "Expériences",
@@ -182,31 +205,34 @@ const dictionaries = {
     skills: {
       kicker: "Boîte à outils",
       title: "Compétences techniques & humaines",
-      intro: "Je conçois et livre des produits web/mobile de bout en bout, avec un focus constant sur la qualité, la rapidité d'exécution et la collaboration.",
+      intro: "Je développe des applications web et mobiles, des premiers composants React au déploiement dans le cloud. Je conçois aussi des outils d’IA conversationnelle.",
       metadataTitle: "Compétences & Stack technique",
       metadataDescription: "Vue d'ensemble des compétences techniques, outils, services et soft skills de Nicolas Gomes.",
       sections: {
         hard: {
-          title: "Hard skills",
+          title: "Web, mobile et données",
           items: [
-            "JavaScript / TypeScript · React.js · Angular · Vue.js",
-            "React Native + Expo · Electron",
-            "Node.js · Koa.js",
-            "C# / .NET (LINQ, ASP, WPF, Xamarin)",
-            "PostgreSQL · MySQL · SQLite · SQL Server",
-            "Prisma · Sequelize · Entity Framework",
+            "TypeScript · JavaScript · React · Angular · Vue.js · Nuxt.js · Electron",
+            "Node.js · Koa.js · API · Python · C# · .NET",
+            "PostgreSQL · MySQL · MongoDB · SQL Server · Prisma · Sequelize",
+            "React Native · Expo · iOS · Android · Xamarin",
           ],
         },
         services: {
-          title: "Apps & services",
+          title: "Cloud, qualité et IA",
           items: [
-            "Docker · Heroku · Lens · Postman · Kubernetes · AWS",
-            "Figma · Jira / Trello · VS Code · Terraform · DBeaver · GitKraken",
-            "Slack / Teams · Notion · Powens · HubSpot · Contentful · Playwright",
+            "AWS · Docker · Kubernetes · Terraform · Heroku",
+            "Git · GitLab · Bitbucket",
+            "Playwright · Sonar · Postman · Jira · Figma · Contentful",
+            "Plateformes conversationnelles · Claude · Codex · OpenCode",
           ],
         },
+        languages: {
+          title: "Langues",
+          text: "Français · Anglais · Portugais",
+        },
         soft: {
-          title: "Soft skills",
+          title: "Pilotage de projets",
           items: [
             "Planification et gestion de projets",
             "Relations et collaborations internationales",
@@ -261,13 +287,23 @@ const dictionaries = {
     },
     metadata: {
       title: {
-        default: "Nicolas Gomes | Développeur Full Stack",
+        default: "Nicolas Gomes | Ingénieur full-stack senior",
         template: "%s | Nicolas Gomes",
       },
-      description: "Portfolio de Nicolas Gomes, développeur full-stack, présentant son expérience, ses projets et un formulaire de contact.",
+      description: "Ingénieur full-stack senior spécialisé en TypeScript, React, Node.js, DevOps et IA générative. Découvrez mes projets pour le Crédit Agricole, BIC et Voodoo.",
     },
   },
   pt: {
+    horizon: {
+      career: "Experiência",
+      about: "Sobre mim",
+      intro: "TypeScript · React · Node.js · DevOps · IA generativa",
+      explore: "Explorar projetos",
+      all: "Todos os projetos",
+      night: "Modo noturno",
+      day: "Modo diurno",
+      bio: "Como consultor da Karre e líder de frontend no Crédit Agricole, defino a arquitetura React do Alfred, plataforma interna de IA disponibilizada a 18.000 usuários. Na YSO Corp, liderei projetos internacionais para a BIC e desenvolvi o blog da Voodoo.",
+    },
     nav: {
       home: "Início",
       education: "Formação",
@@ -285,10 +321,10 @@ const dictionaries = {
       portuguese: "Português",
     },
     home: {
-      jobTitle: "Desenvolvedor Full-Stack",
+      jobTitle: "Engenheiro full-stack sênior",
       profileAlt: "Foto de perfil de Nicolas Gomes",
       shapesAlt: "Formas decorativas",
-      metadataDescription: "Explore o perfil, os projetos e a experiência de Nicolas Gomes como desenvolvedor full-stack.",
+      metadataDescription: "Engenheiro full-stack sênior especializado em TypeScript, React, Node.js, DevOps e IA generativa. Conheça meus projetos para Crédit Agricole, BIC e Voodoo.",
     },
     experiences: {
       title: "Experiências",
@@ -315,31 +351,34 @@ const dictionaries = {
     skills: {
       kicker: "Toolkit",
       title: "Competências técnicas & comportamentais",
-      intro: "Crio e entrego produtos web/mobile ponta a ponta, com foco em qualidade, velocidade de execução e colaboração entre times.",
+      intro: "Desenvolvo aplicações web e móveis, dos primeiros componentes React à implantação na nuvem. Também crio ferramentas de IA conversacional.",
       metadataTitle: "Skills & Stack técnica",
       metadataDescription: "Visão geral das competências técnicas, ferramentas, serviços e soft skills de Nicolas Gomes.",
       sections: {
         hard: {
-          title: "Hard skills",
+          title: "Web, dispositivos móveis e dados",
           items: [
-            "JavaScript / TypeScript · React.js · Angular · Vue.js",
-            "React Native + Expo · Electron",
-            "Node.js · Koa.js",
-            "C# / .NET (LINQ, ASP, WPF, Xamarin)",
-            "PostgreSQL · MySQL · SQLite · SQL Server",
-            "Prisma · Sequelize · Entity Framework",
+            "TypeScript · JavaScript · React · Angular · Vue.js · Nuxt.js · Electron",
+            "Node.js · Koa.js · API · Python · C# · .NET",
+            "PostgreSQL · MySQL · MongoDB · SQL Server · Prisma · Sequelize",
+            "React Native · Expo · iOS · Android · Xamarin",
           ],
         },
         services: {
-          title: "Apps & services",
+          title: "Nuvem, qualidade e IA",
           items: [
-            "Docker · Heroku · Lens · Postman · Kubernetes · AWS",
-            "Figma · Jira / Trello · VS Code · Terraform · DBeaver · GitKraken",
-            "Slack / Teams · Notion · Powens · HubSpot · Contentful · Playwright",
+            "AWS · Docker · Kubernetes · Terraform · Heroku",
+            "Git · GitLab · Bitbucket",
+            "Playwright · Sonar · Postman · Jira · Figma · Contentful",
+            "Plataformas de conversação · Claude · Codex · OpenCode",
           ],
         },
+        languages: {
+          title: "Idiomas",
+          text: "Francês · Inglês · Português",
+        },
         soft: {
-          title: "Soft skills",
+          title: "Gestão de projetos",
           items: [
             "Planejamento e gestão de projetos",
             "Relações e colaborações internacionais",
@@ -394,10 +433,10 @@ const dictionaries = {
     },
     metadata: {
       title: {
-        default: "Nicolas Gomes | Desenvolvedor Full Stack",
+        default: "Nicolas Gomes | Engenheiro full-stack sênior",
         template: "%s | Nicolas Gomes",
       },
-      description: "Portfólio de Nicolas Gomes, desenvolvedor full-stack, com experiência, projetos e formulário de contato.",
+      description: "Engenheiro full-stack sênior especializado em TypeScript, React, Node.js, DevOps e IA generativa. Conheça meus projetos para Crédit Agricole, BIC e Voodoo.",
     },
   },
 };

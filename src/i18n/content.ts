@@ -4,137 +4,77 @@ import { IProject } from "@/interfaces/project.interface";
 
 import { Locale } from "./config";
 
+const present = { fr: "aujourd’hui", en: "present", pt: "presente" };
+const alfredStack = ["React", "Python", "AWS", "Terraform", "GitLab", "Sonar"];
+
 export function getExperiences(locale: Locale): IExperience[] {
-  if (locale === "fr") {
-    return [
-      {
-        companyName: "Karre",
-        role: "Consultant Full Stack",
-        description:
-          "J'ai rejoint Karre en tant que consultant full-stack et intégré une grande banque dès ma première mission. Cette expérience me permet de renforcer mes compétences techniques dans un environnement exigeant, stimulant et riche en nouveaux défis.",
-        skills: ["JavaScript/TypeScript", "React", "Node.js", "Architecture logicielle", "Conseil", "Environnement bancaire"],
-        dates: ["2025", null],
-      },
-      {
-        companyName: "YSO Corp",
-        role: "Développeur Full Stack / Chef de projet",
-        description:
-          "Expérience riche dans la conception et le développement de solutions pour des clients reconnus comme BIC et Voodoo, ainsi que sur des projets internes. Pilotage de projets de bout en bout, de la définition des besoins à la mise en production, avec un suivi client complet et des contributions sur les volets marketing/commerciaux.",
-        skills: ["JavaScript/TypeScript", "Angular", "React", "Vue.js", "Nuxt.js", "Node.js", "KoaJs", "React Native", "Expo", "Electron", "C#.Net", "Shell", "AntDesign", "Sequelize", "Prisma", "MySQL", "PostgreSQL", "MongoDB", "ElasticSearch", "iOS", "Android", "Cocoapods", "Gradle", "AWS", "Terraform", "Heroku", "Kubernetes", "Docker", "Bitbucket", "Jira", "Contentful", "HubSpot", "Lens", "MonoRepo", "Powens (budget insight)", "DALL.E", "Midjourney", "Discord", "Alter Way", "Expivi"],
-        dates: ["2020", "2025"],
-      },
-      {
-        companyName: "ADES",
-        role: "Développeur Full Stack C# / .NET - Alternance",
-        description:
-          "Participation à la conception et au développement d'un Service Desk/CRM sur desktop et web, ainsi qu'une application mobile complémentaire. Création de fonctionnalités pour améliorer la gestion des interactions clients et le suivi des demandes en temps réel.",
-        skills: ["C#", ".NET", "WPF", "ASP.Net", "Xamarin", "SQLServer", "Azure", "Microsoft Graph", "WINDev"],
-        dates: ["2017", "2020"],
-      },
-      {
-        companyName: "YSO Corp",
-        role: "Développeur AngularJS - Stage",
-        description:
-          "Développement d'une API de test et création d'une application WordPress pour le site MyGSMData afin d'automatiser et simplifier les validations fonctionnelles.",
-        skills: ["AngularJs", "Unit test", "WordPress"],
-        dates: ["2016", null],
-      },
-      {
-        companyName: "Mairie de Villiers-Le-Bel",
-        role: "Administrateur réseaux - Stage",
-        description:
-          "Stage autour de la gestion de l'infrastructure informatique de la mairie: administration serveur, maintenance quotidienne, sécurisation des données et accompagnement des renouvellements matériels.",
-        skills: ["Administration serveurs / parc informatique", "Windows OS", "Active Directory", "Administration comptes utilisateurs", "Maintenance réseau", "Support utilisateurs", "Gestion incidents matériels / logiciels"],
-        dates: ["2013", "2015"],
-      },
-    ];
-  }
-
-  if (locale === "pt") {
-    return [
-      {
-        companyName: "Karre",
-        role: "Consultor Full Stack",
-        description:
-          "Entrei na Karre como consultor full-stack e fui alocado em um grande banco já na primeira missão. Essa experiência reforça minhas competências técnicas em um ambiente exigente, estimulante e repleto de novos desafios.",
-        skills: ["JavaScript/TypeScript", "React", "Node.js", "Arquitetura de software", "Consultoria", "Ambiente bancário"],
-        dates: ["2025", null],
-      },
-      {
-        companyName: "YSO Corp",
-        role: "Desenvolvedor Full Stack / Gerente de Projetos",
-        description:
-          "Experiência ampla no design e desenvolvimento de soluções para clientes reconhecidos, como BIC e Voodoo, além de projetos internos. Condução de projetos de ponta a ponta, da definição de requisitos até a produção, com acompanhamento completo do cliente e contribuições nas frentes de marketing/comercial.",
-        skills: ["JavaScript/TypeScript", "Angular", "React", "Vue.js", "Nuxt.js", "Node.js", "KoaJs", "React Native", "Expo", "Electron", "C#.Net", "Shell", "AntDesign", "Sequelize", "Prisma", "MySQL", "PostgreSQL", "MongoDB", "ElasticSearch", "iOS", "Android", "Cocoapods", "Gradle", "AWS", "Terraform", "Heroku", "Kubernetes", "Docker", "Bitbucket", "Jira", "Contentful", "HubSpot", "Lens", "MonoRepo", "Powens (budget insight)", "DALL.E", "Midjourney", "Discord", "Alter Way", "Expivi"],
-        dates: ["2020", "2025"],
-      },
-      {
-        companyName: "ADES",
-        role: "Desenvolvedor Full Stack C# / .NET - Aprendizagem",
-        description:
-          "Participação no design e desenvolvimento de um Service Desk/CRM para desktop e web, além de um aplicativo mobile complementar. Criação de funcionalidades para melhorar a gestão de interações com clientes e o acompanhamento de solicitações em tempo real.",
-        skills: ["C#", ".NET", "WPF", "ASP.Net", "Xamarin", "SQLServer", "Azure", "Microsoft Graph", "WINDev"],
-        dates: ["2017", "2020"],
-      },
-      {
-        companyName: "YSO Corp",
-        role: "Desenvolvedor AngularJS - Estágio",
-        description:
-          "Desenvolvimento de uma API de testes e criação de um aplicativo WordPress para o site MyGSMData, automatizando e simplificando validações funcionais.",
-        skills: ["AngularJs", "Unit test", "WordPress"],
-        dates: ["2016", null],
-      },
-      {
-        companyName: "Mairie de Villiers-Le-Bel",
-        role: "Administrador de redes - Estágio",
-        description:
-          "Estágio focado na gestão da infraestrutura de TI da prefeitura: administração de servidores, manutenção diária, segurança de dados e suporte a renovações de hardware.",
-        skills: ["Administração de servidores / infraestrutura de TI", "Windows OS", "Active Directory", "Administração de contas de usuários", "Manutenção de rede", "Suporte a usuários", "Gestão de incidentes de hardware / software"],
-        dates: ["2013", "2015"],
-      },
-    ];
-  }
-
   return [
     {
       companyName: "Karre",
-      role: "Full Stack Consultant",
-      description:
-        "I joined Karre as a full-stack consultant and was staffed at a major bank from my first assignment. This role helps me strengthen my technical skills while growing in a demanding, stimulating environment full of new challenges.",
-      skills: ["JavaScript/TypeScript", "React", "Node.js", "Software architecture", "Consulting", "Banking environment"],
-      dates: ["2025", null],
+      role: {
+        fr: "Consultant full-stack et Lead Front chez Crédit Agricole",
+        en: "Full-stack consultant and frontend lead at Crédit Agricole",
+        pt: "Consultor full-stack e líder de frontend no Crédit Agricole",
+      }[locale],
+      dates: ["2025", present[locale]],
+      description: {
+        fr: "Je pilote l’architecture React d’Alfred, la plateforme interne de conversation avec une IA et de gestion des connaissances du Crédit Agricole. Déployée auprès de 18 000 utilisateurs, elle demande un suivi continu des performances. Je définis les standards de qualité du code, accompagne les développeurs et contrôle les livraisons.",
+        en: "I lead the React architecture for Alfred, Crédit Agricole’s internal AI chat and knowledge management platform. It has been rolled out to 18,000 users. I set standards for performance and maintainability, support developers and review releases.",
+        pt: "Lidero a arquitetura React do Alfred, plataforma interna de chat com IA e gestão do conhecimento do Crédit Agricole, disponibilizada a 18.000 usuários. Defino padrões de desempenho e manutenção do código, apoio a equipe técnica e acompanho a qualidade das entregas.",
+      }[locale],
+      skills: alfredStack,
     },
     {
       companyName: "YSO Corp",
-      role: "Full Stack Developer / Project Manager",
-      description:
-        "Rich and versatile experience in designing and developing solutions for renowned clients such as BIC and Voodoo, as well as internal projects. Specialized in JavaScript/TypeScript and DevOps, I have led numerous projects from start to finish, from requirements definition to production deployment, ensuring comprehensive client support.",
-      skills: ["JavaScript/TypeScript", "Angular", "React", "Vue.js", "Nuxt.js", "Node.js", "KoaJs", "React Native", "Expo", "Electron", "C#.Net", "Shell", "AntDesign", "Sequelize", "Prisma", "MySQL", "PostgreSQL", "MongoDB", "ElasticSearch", "iOS", "Android", "Cocoapods", "Gradle", "AWS", "Terraform", "Heroku", "Kubernetes", "Docker", "Bitbucket", "Jira", "Contentful", "HubSpot", "Lens", "MonoRepo", "Powens (budget insight)", "DALL.E", "Midjourney", "Discord", "Alter Way", "Expivi"],
+      role: {
+        fr: "Développeur full-stack et responsable de projet",
+        en: "Full-stack developer and project lead",
+        pt: "Desenvolvedor full-stack e responsável por projetos",
+      }[locale],
       dates: ["2020", "2025"],
+      description: {
+        fr: "J’ai piloté des projets web et mobiles, du cadrage avec les clients internationaux à la mise en production. Pour BIC, Voodoo et les équipes internes, j’ai développé les interfaces et les API, conçu les bases de données et géré l’infrastructure cloud.",
+        en: "I led web and mobile projects from gathering requirements with international clients to production deployment. For BIC, Voodoo and internal teams, I built interfaces and APIs, designed databases and managed cloud infrastructure.",
+        pt: "Liderei projetos web e móveis desde a definição dos requisitos com clientes internacionais até a entrada em produção. Para BIC, Voodoo e equipes internas, desenvolvi interfaces e APIs, modelei bancos de dados e gerenciei a infraestrutura na nuvem.",
+      }[locale],
+      skills: [...new Set(getProjects(locale).filter(project => project.period && project.name !== "Alfred").flatMap(project => project.stack))],
     },
     {
       companyName: "ADES",
-      role: "Full Stack Developer C# / .NET - Apprenticeship",
-      description:
-        "Participated in the design and development of a Service Desk/CRM accessible on both desktop and web, as well as a complementary mobile application. My role involved creating features to enable efficient customer interaction management and real-time request tracking.",
-      skills: ["C#", ".NET", "WPF", "ASP.Net", "Xamarin", "SQLServer", "Azure", "Microsoft Graph", "WINDev"],
+      role: {
+        fr: "Développeur full-stack C# / .NET en alternance",
+        en: "C# / .NET full-stack developer · Apprenticeship",
+        pt: "Desenvolvedor full-stack C# / .NET · Aprendizagem profissional",
+      }[locale],
       dates: ["2017", "2020"],
+      description: {
+        fr: "J’ai conçu et développé un service d’assistance et un CRM sur ordinateur et sur le web pour gérer les projets, les tickets, la facturation et les demandes clients. J’ai également créé une application mobile qui centralise les calendriers des techniciens réseau.",
+        en: "I built a desktop and web service desk and CRM for managing projects, tickets, billing and customer requests. I also developed a mobile app that brings network technicians’ calendars together.",
+        pt: "Desenvolvi um sistema de suporte e CRM para desktop e web que gerencia projetos, chamados, faturamento e solicitações de clientes. Também criei um aplicativo móvel que reúne as agendas dos técnicos de rede.",
+      }[locale],
+      skills: ["C#", ".NET", "WPF", "LINQ", "SQL Server", "Xamarin", "Azure", "Microsoft Graph"],
     },
     {
       companyName: "YSO Corp",
-      role: "AngularJS Developer - Internship",
-      description:
-        "Developed a test API and created a WordPress application for the MyGSMData website. I designed and implemented the API to automate and streamline functionality testing.",
-      skills: ["AngularJs", "Unit test", "WordPress"],
+      role: { fr: "Développeur AngularJS · Stage", en: "AngularJS developer · Internship", pt: "Desenvolvedor AngularJS · Estágio" }[locale],
       dates: ["2016", null],
+      description: {
+        fr: "J’ai développé une API de test pour automatiser la validation des fonctionnalités et créé une application WordPress pour MyGSMData.",
+        en: "I developed a test API to automate feature validation and built a WordPress application for MyGSMData.",
+        pt: "Desenvolvi uma API de testes para automatizar a validação de funcionalidades e criei uma aplicação WordPress para o MyGSMData.",
+      }[locale],
+      skills: ["AngularJS", "WordPress", "API"],
     },
     {
-      companyName: "Villiers-Le-Bel Town Hall",
-      role: "Network Administrator - Internship",
-      description:
-        "Internship in managing the town hall's IT infrastructure, including data server administration, daily maintenance, data security, and hardware modernization projects.",
-      skills: ["Server / IT infrastructure administration", "Windows OS", "Active Directory", "User Account Management", "Network Maintenance", "User Support / Assistance", "Hardware / Software Incident Management"],
+      companyName: "Mairie de Villiers-le-Bel",
+      role: { fr: "Administrateur réseau · Stage", en: "Network administrator · Internship", pt: "Administrador de redes · Estágio" }[locale],
       dates: ["2013", "2015"],
+      description: {
+        fr: "J’ai participé à l’administration des serveurs, à la sécurisation des données et au renouvellement du parc informatique de la mairie.",
+        en: "I helped administer servers, secure data and replace IT equipment for the town council.",
+        pt: "Apoiei a administração de servidores, a proteção dos dados e a renovação dos equipamentos de informática da prefeitura.",
+      }[locale],
+      skills: ["Windows", "Active Directory"],
     },
   ];
 }
@@ -144,9 +84,9 @@ export function getEducations(locale: Locale): IEducation[] {
     return [
       { diploma: "Titre RNCP Niveau 7 (BAC+5) EIAL", school: "ScholaNova", city: "Paris", yearStart: "2019", yearEnd: "2020", field: "Expert en Ingénierie et Architecture Logicielle" },
       { diploma: "Titre RNCP Niveau 6 (BAC+4) DAI", school: "ScholaNova", city: "Paris", yearStart: "2018", yearEnd: "2019", field: "Concepteur-Développeur Applicatif et Internet" },
-      { diploma: "Licence Professionnelle MICDTL", school: "Paris 13", city: "Villetaneuse", yearStart: "2017", yearEnd: "2018", field: "Métiers de l'Informatique : Conception, Développement, Test de Logiciels" },
+      { diploma: "Licence Professionnelle MICDTL", school: "Paris 13 / IUT de Paris Descartes", city: "Villetaneuse", yearStart: "2017", yearEnd: "2018", field: "Métiers de l'Informatique : Conception, Développement, Test de Logiciels" },
       { diploma: "BTS SNIR", school: "La Tourelle", city: "Sarcelles", yearStart: "2015", yearEnd: "2017", field: "Systèmes Numériques option Informatique et Réseaux" },
-      { diploma: "BAC Professionnelle SENR", school: "La Tourelle", city: "Sarcelles", yearStart: "2012", yearEnd: "2015", field: "Systèmes Electroniques Numériques option Télécom et Réseaux" },
+      { diploma: "Bac professionnel SENR", school: "La Tourelle", city: "Sarcelles", yearStart: "2012", yearEnd: "2015", field: "Systèmes Electroniques Numériques option Télécom et Réseaux" },
     ];
   }
 
@@ -154,7 +94,7 @@ export function getEducations(locale: Locale): IEducation[] {
     return [
       { diploma: "Título RNCP Nível 7 (equivalente a Mestrado) EIAL", school: "ScholaNova", city: "Paris", yearStart: "2019", yearEnd: "2020", field: "Especialista em Engenharia e Arquitetura de Software" },
       { diploma: "Título RNCP Nível 6 (Bacharelado+4) DAI", school: "ScholaNova", city: "Paris", yearStart: "2018", yearEnd: "2019", field: "Concepção e Desenvolvimento de Aplicações e Internet" },
-      { diploma: "Licenciatura Profissional MICDTL", school: "Paris 13", city: "Villetaneuse", yearStart: "2017", yearEnd: "2018", field: "Informática: Concepção, Desenvolvimento e Teste de Software" },
+      { diploma: "Licenciatura Profissional MICDTL", school: "Paris 13 / IUT de Paris Descartes", city: "Villetaneuse", yearStart: "2017", yearEnd: "2018", field: "Informática: Concepção, Desenvolvimento e Teste de Software" },
       { diploma: "Diploma Técnico Superior SNIR", school: "La Tourelle", city: "Sarcelles", yearStart: "2015", yearEnd: "2017", field: "Sistemas Digitais - Informática e Redes" },
       { diploma: "Bacharelado Profissional SENR", school: "La Tourelle", city: "Sarcelles", yearStart: "2012", yearEnd: "2015", field: "Sistemas Eletrônicos Digitais - Telecom e Redes" },
     ];
@@ -163,70 +103,103 @@ export function getEducations(locale: Locale): IEducation[] {
   return [
     { diploma: "RNCP Level 7 (Master's equivalent) EIAL", school: "ScholaNova", city: "Paris", yearStart: "2019", yearEnd: "2020", field: "Software Engineering and Architecture Expert" },
     { diploma: "RNCP Level 6 (Bachelor+4) DAI", school: "ScholaNova", city: "Paris", yearStart: "2018", yearEnd: "2019", field: "Application and Internet Design & Development" },
-    { diploma: "Professional Bachelor's Degree MICDTL", school: "Paris 13", city: "Villetaneuse", yearStart: "2017", yearEnd: "2018", field: "Computer Science: Design, Development, and Software Testing" },
+    { diploma: "Professional Bachelor's Degree MICDTL", school: "Paris 13 / IUT de Paris Descartes", city: "Villetaneuse", yearStart: "2017", yearEnd: "2018", field: "Computer Science: Design, Development, and Software Testing" },
     { diploma: "Higher National Diploma SNIR", school: "La Tourelle", city: "Sarcelles", yearStart: "2015", yearEnd: "2017", field: "Digital Systems - IT and Networks" },
     { diploma: "Vocational Baccalaureate SENR", school: "La Tourelle", city: "Sarcelles", yearStart: "2012", yearEnd: "2015", field: "Digital Electronic Systems - Telecom and Networks" },
   ];
 }
 
 export function getProjects(locale: Locale): IProject[] {
-  const summary = {
-    portfolio: {
-      en: "Personal website rebuilt with Next.js to present experience, projects and contact flow in a cleaner product format.",
-      fr: "Site personnel reconstruit avec Next.js pour présenter l'expérience, les projets et le contact avec un format plus produit.",
-      pt: "Site pessoal reconstruído com Next.js para apresentar experiência, projetos e contato em um formato mais orientado a produto.",
-    },
-    bic: {
-      en: "Customization experience for BIC products, combining front-end polish and client-facing delivery constraints.",
-      fr: "Expérience de personnalisation de produits BIC, combinant qualité front-end et contraintes de livraison client.",
-      pt: "Experiência de personalização de produtos BIC, combinando qualidade de front-end e restrições de entrega para o cliente.",
-    },
-    voodoo: {
-      en: "Content platform work for a high-traffic gaming brand with emphasis on maintainability and delivery speed.",
-      fr: "Contribution à une plateforme de contenu à fort trafic, avec un focus maintenabilité et vitesse de livraison.",
-      pt: "Trabalho em plataforma de conteúdo para uma marca de jogos com alto tráfego, com foco em manutenibilidade e velocidade de entrega.",
-    },
-    monster: {
-      en: "Interactive playable ad workflow involving rapid iteration, performance constraints and cross-team delivery.",
-      fr: "Workflow de publicités playables interactives impliquant itérations rapides, contraintes de performance et collaboration transverse.",
-      pt: "Flux de anúncios jogáveis interativos com iterações rápidas, restrições de performance e colaboração entre equipes.",
-    },
-    yso: {
-      en: "Internal platform and tooling work to support product operations and collaboration across teams.",
-      fr: "Travail sur une plateforme interne et des outils pour soutenir les opérations produit et la collaboration des équipes.",
-      pt: "Trabalho em plataforma interna e ferramentas para apoiar operações de produto e colaboração entre equipes.",
-    },
-    gameutils: {
-      en: "Developer tooling and utilities designed to speed up production workflows and repeated delivery tasks.",
-      fr: "Outils et utilitaires développeur conçus pour accélérer les workflows de production et les tâches récurrentes.",
-      pt: "Ferramentas e utilitários para desenvolvedores criados para acelerar fluxos de produção e tarefas recorrentes.",
-    },
-    sartliva: {
-      en: "Custom product development for a client project with full-stack ownership and iterative delivery.",
-      fr: "Développement sur-mesure pour un projet client, avec ownership full-stack et livraisons itératives.",
-      pt: "Desenvolvimento sob medida para projeto de cliente, com responsabilidade full-stack e entregas iterativas.",
-    },
-    hitroad: {
-      en: "Client-facing product work blending application features, business constraints and delivery ownership.",
-      fr: "Travail produit orienté client mêlant fonctionnalités applicatives, contraintes métier et ownership de livraison.",
-      pt: "Trabalho de produto voltado ao cliente, combinando funcionalidades da aplicação, restrições de negócio e responsabilidade de entrega.",
-    },
-    inovoiz: {
-      en: "Product contribution on a business-oriented platform, with focus on usable interfaces and robust integrations.",
-      fr: "Contribution produit sur une plateforme orientée business, avec un focus sur l'UX et des intégrations robustes.",
-      pt: "Contribuição de produto em uma plataforma orientada a negócios, com foco em interfaces usáveis e integrações robustas.",
-    },
-  };
-
   return [
-    { name: "Portfolio", client: "NG", summary: summary.portfolio[locale], stack: ["Next.js", "TypeScript", "SCSS", "Resend"], href: "https://portfolio.gomesnicolas.com/", status: "live" },
-    { name: "Design My Bic", client: "BIC", summary: summary.bic[locale], stack: ["Vue.js", "TypeScript", "Node.js"], status: "case-study" },
-    { name: "Voodoo Blog", client: "Voodoo", summary: summary.voodoo[locale], stack: ["React", "Node.js", "Contentful"], status: "case-study" },
-    { name: "Monster Playable", client: "YSO Corp", summary: summary.monster[locale], stack: ["JavaScript", "Canvas", "Webpack"], status: "private" },
-    { name: "YSO Network", client: "YSO Corp", summary: summary.yso[locale], stack: ["Nuxt.js", "Node.js", "PostgreSQL"], status: "private" },
-    { name: "GameUtils", client: "YSO Corp", summary: summary.gameutils[locale], stack: ["Node.js", "TypeScript", "Shell"], status: "private" },
-    { name: "Sartliva", client: "YSO Corp", summary: summary.sartliva[locale], stack: ["React", "Koa", "PostgreSQL"], status: "private" },
-    { name: "Hit The Road", client: "LCE", summary: summary.hitroad[locale], stack: ["Angular", "Node.js", "MySQL"], status: "private" },
-    { name: "InovoiZ", client: "InovoiZ", summary: summary.inovoiz[locale], stack: ["React", "TypeScript", "API integrations"], status: "private" },
+    {
+      name: "Design My BIC", client: "BIC", period: "2021 – 2024", status: "case-study",
+      summary: {
+        fr: "J’ai piloté et développé la plateforme de personnalisation de produits BIC pour les particuliers et les professionnels en Amérique du Nord, en France, en Italie et en Espagne.",
+        en: "I led and developed BIC’s product customization platform for consumers and businesses in North America, France, Italy and Spain.",
+        pt: "Liderei e desenvolvi a plataforma de personalização de produtos BIC para consumidores e empresas na América do Norte, França, Itália e Espanha.",
+      }[locale],
+      stack: ["Angular", "Node.js", "MySQL", "C# / .NET", "Docker", "Bitbucket", "Electron"],
+    },
+    {
+      name: "Alfred", client: "Crédit Agricole", period: "2025 – " + present[locale], status: "private",
+      summary: {
+        fr: "Chez Karre, je dirige le développement frontend de cette plateforme interne de chat IA et de gestion des connaissances. Déployée auprès de 18 000 utilisateurs, elle repose sur une architecture React dont je définis les standards de performance et de qualité.",
+        en: "As frontend lead through Karre, I design the React architecture and set performance and quality standards for this internal AI chat and knowledge management platform, rolled out to 18,000 users.",
+        pt: "Como líder de frontend pela Karre, defino a arquitetura React e os padrões de desempenho e qualidade desta plataforma interna de chat com IA e gestão do conhecimento, disponibilizada a 18.000 usuários.",
+      }[locale],
+      stack: alfredStack,
+    },
+    {
+      name: "Monster Playable", client: "YSO Corp", period: "2022 – 2024", status: "private",
+      summary: {
+        fr: "J’ai piloté le développement de l’outil de création de publicités interactives pour Creative Ads, IEC et Unity. Je gérais les interfaces, les API, les données, l’infrastructure et la relation client.",
+        en: "I led development of an interactive ad creation tool for Creative Ads, IEC and Unity, covering the frontend, APIs, data, infrastructure and client relations.",
+        pt: "Liderei o desenvolvimento da ferramenta de criação de anúncios interativos para Creative Ads, IEC e Unity. Fiquei responsável pelas interfaces, APIs, dados, infraestrutura e relacionamento com clientes.",
+      }[locale],
+      stack: ["TypeScript", "React", "Node.js", "Koa.js", "PostgreSQL", "Prisma", "AWS", "Terraform", "Kubernetes", "Docker", "Monorepo"],
+    },
+    {
+      name: "Hit The Road", client: "LCE", period: "2024", status: "private",
+      summary: {
+        fr: "J’ai piloté et développé un outil de gestion du convoyage de véhicules avec suivi des convoyeurs en temps réel sur iOS et Android.",
+        en: "I led and built a vehicle delivery management tool with real-time driver tracking on iOS and Android.",
+        pt: "Liderei e desenvolvi uma ferramenta de gestão de transporte de veículos com acompanhamento dos motoristas em tempo real no iOS e Android.",
+      }[locale],
+      stack: ["React Native", "Expo", "Node.js", "Koa.js", "Sequelize", "PostgreSQL", "Angular", "Heroku", "iOS", "Android"],
+    },
+    {
+      name: "Inovoiz", client: "Inovoiz", period: "2022 – 2023", status: "private",
+      summary: {
+        fr: "J’ai piloté et développé une application qui centralise les factures et récupère les données des comptes courants en temps réel via Powens.",
+        en: "I led and built an application that centralizes invoices and retrieves current account data in real time through Powens.",
+        pt: "Liderei e desenvolvi uma aplicação que centraliza faturas e consulta dados de contas correntes em tempo real via Powens.",
+      }[locale],
+      stack: ["Node.js", "Angular", "MongoDB", "Powens", "AWS", "Docker", "Bitbucket"],
+    },
+    {
+      name: "Starliva", client: "YSO Corp", period: "2022", status: "private",
+      summary: {
+        fr: "J’ai dirigé et développé une application interne qui réunit DALL·E et Midjourney dans une interface simplifiée pour générer des images.",
+        en: "I led and developed an internal app that brings DALL·E and Midjourney together in one streamlined interface for generating images.",
+        pt: "Liderei e desenvolvi um aplicativo interno que reúne DALL·E e Midjourney em uma interface simples para gerar imagens.",
+      }[locale],
+      stack: ["React", "PostgreSQL", "AWS", "DALL·E", "Midjourney", "Discord"],
+    },
+    {
+      name: "Blog Voodoo", client: "Voodoo", period: "2021", status: "case-study",
+      summary: {
+        fr: "J’ai développé la première version du blog de Voodoo, puis migré le site vers Nuxt.js et entièrement revu la deuxième version.",
+        en: "I built the first version of Voodoo’s blog, then migrated it to Nuxt.js and overhauled the second version.",
+        pt: "Desenvolvi a primeira versão do blog da Voodoo, depois migrei o site para Nuxt.js e reformulei a segunda versão.",
+      }[locale],
+      stack: ["Vue.js", "Nuxt.js", "Node.js", "Koa.js", "Sequelize", "PostgreSQL", "Contentful", "AWS"],
+    },
+    {
+      name: "Gameutils", client: "YSO Corp", period: "2020 – 2021", status: "private",
+      summary: {
+        fr: "J’ai développé un outil interne pour déployer des jeux mobiles, suivre leur activité et analyser leurs statistiques.",
+        en: "I developed an internal tool for deploying mobile games, monitoring activity and analyzing game statistics.",
+        pt: "Desenvolvi uma ferramenta interna para publicar jogos móveis, acompanhar a atividade e analisar estatísticas.",
+      }[locale],
+      stack: ["TypeScript", "Angular", "PostgreSQL", "MongoDB", "Elasticsearch", "AWS", "Monorepo"],
+    },
+    {
+      name: "YSO Network", client: "YSO Corp", status: "private",
+      summary: {
+        fr: "J’ai contribué à la plateforme interne de suivi des opérations et de collaboration entre les équipes produit.",
+        en: "I contributed to an internal platform for product operations and collaboration across teams.",
+        pt: "Contribuí para uma plataforma interna de acompanhamento das operações e colaboração entre as equipes de produto.",
+      }[locale],
+      stack: ["Nuxt.js", "Node.js", "PostgreSQL"],
+    },
+    {
+      name: "Portfolio", client: "NG", status: "live", href: "https://portfolio.gomesnicolas.com/",
+      summary: {
+        fr: "J’ai créé ce portfolio trilingue avec Next.js, un paysage génératif et un formulaire de contact relié à Resend.",
+        en: "I built this trilingual portfolio with Next.js, a generative landscape and a contact form powered by Resend.",
+        pt: "Criei este portfólio trilíngue com Next.js, uma paisagem gerada por código e um formulário de contato integrado ao Resend.",
+      }[locale],
+      stack: ["Next.js", "TypeScript", "SCSS", "Resend"],
+    },
   ];
 }

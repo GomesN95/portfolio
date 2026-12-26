@@ -29,9 +29,9 @@ export default async function SkillsPage({ params }: { params: Promise<{ locale:
   const sections = dictionary.skills.sections;
 
   return (
-    <div className={styles.skillsPage}>
+    <main className="page">
       <section className={styles.hero}>
-        <p className={styles.kicker}>{dictionary.skills.kicker}</p>
+        <p className="eyebrow">{dictionary.skills.kicker}</p>
         <h1>{dictionary.skills.title}</h1>
         <p className={styles.subtitle}>{dictionary.skills.intro}</p>
       </section>
@@ -55,7 +55,7 @@ export default async function SkillsPage({ params }: { params: Promise<{ locale:
           </ul>
         </article>
 
-        <article className={`${styles.card} ${styles.soft}`}>
+        <article className={styles.card}>
           <h2>{sections.soft.title}</h2>
           <ul>
             {sections.soft.items.map((item) => (
@@ -64,7 +64,7 @@ export default async function SkillsPage({ params }: { params: Promise<{ locale:
           </ul>
         </article>
 
-        <article className={`${styles.card} ${styles.certifications}`}>
+        <article className={styles.card}>
           <h2>{sections.certifications.title}</h2>
           <ul>
             {sections.certifications.items.map((item) => (
@@ -82,7 +82,11 @@ export default async function SkillsPage({ params }: { params: Promise<{ locale:
             ))}
           </ul>
         </article>
+        <article className={styles.card}>
+          <h2>{sections.languages.title}</h2>
+          <p>{sections.languages.text}</p>
+        </article>
       </section>
-    </div>
+    </main>
   );
 }
