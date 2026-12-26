@@ -1,3 +1,5 @@
+import Image from "next/image";
+import logo from "@/assets/forest-horizon.png";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
@@ -24,7 +26,10 @@ export default async function LocaleLayout({
       <Header locale={locale} />
       {children}
       <footer className="siteFooter">
-        <Link href={`/${locale}`}>Nicolas Gomes</Link>
+        <Link href={`/${locale}`}>
+          <Image src={logo} alt="" width={54} />
+          Nicolas Gomes
+        </Link>
         <Link href={`/${locale}/projects`}>{nav.projects}</Link>
         <Link href={`/${locale}/experiences`}>{nav.experiences}</Link>
         <Link href={`/${locale}/education`}>{nav.education}</Link>

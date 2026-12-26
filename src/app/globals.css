@@ -60,7 +60,13 @@ h3 { font-size: 1.5rem; }
   color: var(--cream);
   font-size: .9rem;
 }
-.siteFooter a:first-child { margin-right: auto; font: 520 1.5rem var(--display); }
+.siteFooter a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font: 520 1.5rem var(--display);
+}
 @media (max-width: 760px) {
   .siteFooter a:first-child { width: 100%; }
 }

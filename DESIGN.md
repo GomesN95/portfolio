@@ -10,7 +10,7 @@ La [maquette 05](docs/design/5.png) fixe la direction visuelle du portfolio de N
 
 ### Logo Forest × Horizon
 
-Le [logo transparent](src/assets/forest-horizon.png) associe l’arche, les crêtes, les sapins et le soleil au monogramme « ng ». Conserver ses proportions et ses couleurs dans les deux thèmes. Dans l’en-tête, conserver le lien texte `ng.` en Fraunces.
+Le [logo transparent](src/assets/forest-horizon.png) associe l’arche, les crêtes, les sapins et le soleil au monogramme « ng ». Conserver ses proportions et ses couleurs dans les deux thèmes. Le logo accompagne le lien « Nicolas Gomes » dans le pied de page. Dans l’en-tête, conserver le lien texte `ng.` en Fraunces.
 
 La [favicon SVG](src/app/icon.svg) simplifie les reliefs et agrandit les initiales pour les petits formats. Sa version ICO contient les tailles 16, 32, 48 et 64 px. L’icône Apple utilise un fond ivoire avec une marge de sécurité.
 
