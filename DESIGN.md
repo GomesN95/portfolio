@@ -8,6 +8,12 @@ La [maquette 05](docs/design/5.png) fixe la direction visuelle du portfolio de N
 - **Pages intérieures** — Utiliser un seul `main.page`, un titre de niveau 1 et des sections séparées par un filet. Limiter la largeur à 1 100 px et les paragraphes longs à environ 70 caractères par ligne. Réserver les grands paysages à l’accueil.
 - **Navigation** — Le monogramme `ng.` ramène à l’accueil. Garder les trois entrées principales, la langue, le thème et le contact dans l’en-tête. Le pied de page permet aussi d’accéder directement à la formation et aux compétences.
 
+### Logo Forest × Horizon
+
+Le [logo transparent](src/assets/forest-horizon.png) associe l’arche, les crêtes, les sapins et le soleil au monogramme « ng ». Conserver ses proportions et ses couleurs dans les deux thèmes. Dans l’en-tête, conserver le lien texte `ng.` en Fraunces.
+
+La [favicon SVG](src/app/icon.svg) simplifie les reliefs et agrandit les initiales pour les petits formats. Sa version ICO contient les tailles 16, 32, 48 et 64 px. L’icône Apple utilise un fond ivoire avec une marge de sécurité.
+
 ### Portrait Galet
 
 Dans « À propos », le portrait garde un contour asymétrique et un filet de 1 px en couleur d’encre à 50 % d’opacité, incliné de 14°. Cadrer la photo en haut et au centre. Le cadre mesure au maximum 400 × 434 px sur ordinateur et 280 × 310 px sur mobile.

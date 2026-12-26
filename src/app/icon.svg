@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#073f3b">
+  <title>ng — Forest × Horizon</title>
+  <path d="M3 63V30a29 29 0 0 1 58 0v33Z" stroke="#fff7e9" stroke-width="1.5"/>
+  <path fill="#fff7e9" d="M6 30a26 26 0 0 1 52 0Z"/>
+  <circle cx="32" cy="17" r="11" fill="#f5894f"/>
+  <path d="M5 26 18 14l9 8-2 2-7-6L5 30ZM59 26 46 14l-9 8 2 2 7-6 13 12Z"/>
+  <path d="M4 31 16 21l-2 5 6-3 5 6-3 1 6-9h-3l7-11 7 11h-3l6 9-3-1 5-6 6 3-2-5 12 10v3H4Z"/>
+  <g fill="#fff7e9" fill-rule="evenodd">
+    <path d="M8 35l8-2v4q3-4 7-4 7 0 7 8v9l2 1v2H21v-2l2-1v-9q0-4-3-4t-3 5v8l2 1v2H8v-2l2-1V38l-2-1Z"/>
+    <path d="M53 33h4v4l-3 1c3 7-4 11-13 9q-3 2 1 2h7c12 0 9 12-6 12-11 0-14-5-7-8q-5-4 1-7c-9-5-1-17 16-13ZM41 40c0 6 7 6 7 0s-7-6-7 0Zm0 14c-4 3 2 5 7 3q5-3-1-3Z"/>
+  </g>
+</svg>
